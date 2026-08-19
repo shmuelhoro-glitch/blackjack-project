@@ -4,7 +4,8 @@ import { createRound, saveRound } from "../repositories/round.repo.js";
 import { getOpenGame } from "../services/round.service.js";
 // import { getPlayerById } from "../repositories/players.repo.js";
 import { calculateHand } from "../logic/hand.js";
-
+import { playDealerTurn } from "../logic/stand.js";
+import { updateChipsByStatus } from "../logic/stand.js";
 
 
 export async function startGame(req, res){
@@ -57,3 +58,30 @@ export async function addHit(req, res, next){
     res.status(200).send({playerCards:updatedRound.playerCards, playerTotal, status:updatedRound.status, chips:player.chips})
 }
 
+
+
+
+export async function standController(req, res, next){
+    try{
+    const playerId = req.player.id
+    const round = await getOpenGame(playerId)
+    if (!round){
+        const error = new Error('game not found')
+        error.status = 404
+        return next(error)
+    }
+    const result = playDealerTurn(round)
+    round.dealerCards = result.dealerCards
+    round.dealerTotal = result.dealerTotal
+    round.status = result.status
+    const updatedChips = await updateChipsByStatus(round)
+    await saveRound(round)
+    const playerRanks = round.playerCards.map(card => card.rank)
+    const playerTotal = calculateHand(playerRanks)
+    res.send({playerCards: round.playerCards, dealerCards: round.dealerCards, playerTotal , dealerTotal: round.dealerTotal, status: round.status, chips: updatedChips})
+    }
+    catch (err) {
+        console.log(err)
+        throw err
+    }
+}
