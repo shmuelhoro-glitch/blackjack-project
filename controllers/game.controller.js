@@ -1,6 +1,6 @@
 import { drawCard } from "../logic/deck.js";
 import { addNewPlayer, subChips } from "../repositories/players.repo.js";
-import { createRound, saveRound } from "../repositories/round.repo.js";
+import { createRound, getOpenRoundByPlayerId, saveRound } from "../repositories/round.repo.js";
 import { getOpenGame } from "../services/round.service.js";
 // import { getPlayerById } from "../repositories/players.repo.js";
 import { calculateHand } from "../logic/hand.js";
@@ -32,7 +32,7 @@ export async function startRound(req, res){
     const playerCards = [drawCard(), drawCard()]
     const dealerCards = [drawCard(), drawCard()]
     const newRound = await createRound(playerId, bet, playerCards, dealerCards)
-    return res.status(201).send({newRound, playerCards, dealerCard: [dealerCards[0]], chips:req.player.chips})
+    return res.status(201).send({newRound, playerCards, dealerUpCard: [dealerCards[0]], chips:req.player.chips})
 }
 
 
@@ -84,4 +84,13 @@ export async function standController(req, res, next){
         console.log(err)
         throw err
     }
+}
+
+
+export async function getMyOpenGame(req, res){
+    const playerId = req.player.id
+    const gameOpen = await getOpenRoundByPlayerId(playerId)
+    if (!gameOpen) return res.send({round: null})
+    const { roundId, playerCards, dealerCards, bet, status } = gameOpen
+    return res.send({ roundId, playerCards, dealerUpCard: dealerCards[0], bet, status })
 }

@@ -1,5 +1,5 @@
 import express, { urlencoded } from "express"
-import { startGame, startRound, addHit, standController } from "./controllers/game.controller.js"
+import { startGame, startRound, addHit, standController, getMyOpenGame } from "./controllers/game.controller.js"
 import { middlewareError,playerIdentification } from "./middleware/middleware.error.js"
 
 const app = express()
@@ -15,6 +15,8 @@ app.post('/start-round', startRound)
 app.post('/hit', addHit)
 
 app.post('/stand', standController)
+
+app.get('/my-round', getMyOpenGame)
 
 app.use(middlewareError)
 

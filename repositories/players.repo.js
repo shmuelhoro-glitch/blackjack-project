@@ -39,7 +39,6 @@ export async function subChips(p_id, amount) {
     const updatedChips = player.chips - amount
     const {data, error} = await db.update({'chips':updatedChips}).eq('id', p_id).select().single()
     if (error) throw error
-    console.log(await data.chips)
     return data.chips
 }
 

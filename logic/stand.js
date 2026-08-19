@@ -1,4 +1,4 @@
-import { addChips, subChips } from "../repositories/players.repo.js";
+import { addChips, getPlayerById, subChips } from "../repositories/players.repo.js";
 import { drawCard } from "./deck.js";
 import { calculateHand } from "./hand.js";
 
@@ -29,7 +29,8 @@ export async function updateChipsByStatus(round){
     const bet = round.bet
     const playerId = round.playerId
     if (status == "player_bust" || status == "dealer_win"){
-        return(await subChips(playerId, bet))
+        const player = await getPlayerById(playerId)
+        return player.chips
     }
     if (status == "dealer_bust" || status == "player_win"){
         const double = bet * 2
