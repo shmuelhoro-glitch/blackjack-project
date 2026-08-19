@@ -1,20 +1,22 @@
 import express, { urlencoded } from "express"
-import { startGame } from "./controller.js"
-import { startRound } from "./controller.js"
-
+import { startGame, startRound, addHit } from "./controller.js"
+import { middlewareError,playerIdentification } from "../middleware/middleware.error.js"
 
 const app = express()
 
 app.use(express.json())
 
-// app.use()
-
+app.use(playerIdentification)
 
 app.post('/start-game', startGame)
 
 app.post('/start-round', startRound)
 
+app.post('/hit', addHit)
 
+
+
+app.use(middlewareError)
 
 app.listen(3000, ()=>{
     console.log('listening...')

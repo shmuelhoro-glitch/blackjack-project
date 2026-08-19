@@ -2,9 +2,16 @@ import { getCollection } from "../db/rounds_mongo_db.js";
 
 export async function createRound(playerId, bet, playerCards, dealerCards) {
   const coll = await getCollection();
-  const status = "in_progress"
+  const status = "in_progress";
   const createdAt = new Date().toISOString();
-  const res = await coll.insertOne({playerId, bet, playerCards, dealerCards, status, createdAt});
+  const res = await coll.insertOne({
+    playerId,
+    bet,
+    playerCards,
+    dealerCards,
+    status,
+    createdAt,
+  });
   return res.insertedId;
 }
 
@@ -25,18 +32,42 @@ export async function createRound(playerId, bet, playerCards, dealerCards) {
 //   ),
 // );
 
-
-
-export async function getOpenRoundByPlayerId(p_id){
-    const coll = await getCollection()
-    const res = await coll.findOne({
-        playerId: p_id,
-        status: "in_progress"
-    })
-    if (!res) return false
-    return res
+export async function getOpenRoundByPlayerId(p_id) {
+  const coll = await getCollection();
+  const res = await coll.findOne({
+    playerId: p_id,
+    status: "in_progress",
+  });
+  if (!res) return false;
+  return res;
 }
 
 // console.log(await getOpenRoundByPlayerId(8))
 
+export async function updateRoundStatus(playerId, status) {
+  const coll = await getCollection();
+  const res = await coll.findOneAndUpdate(
+    {
+      playerId,
+      status: "in_progress",
+    },
+    { $set: { status } },
+    { returnDocument: "after" },
+  );
+  return res
+}
 
+
+export async function saveRound(updatedDocument){
+    const _id = updatedDocument._id
+    const dataForUpdate = {...updatedDocument}
+    delete dataForUpdate._id
+    delete dataForUpdate.playerId
+    const coll = await getCollection()
+    const res = await coll.findOneAndUpdate(
+        {_id},
+        {$set:dataForUpdate},
+        {returnDocument: "after"}
+    )
+    return res
+}
