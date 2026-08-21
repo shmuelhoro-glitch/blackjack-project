@@ -15,12 +15,14 @@ export async function startGame(req, res){
 
 
 export async function startRound(req, res){
+    // console.log(req.player)
     const playerId = req.player.id
+    const chips = req.player.chips
     const { bet } = req.body
     if (!bet || bet <= 0){
         return res.status(400).send('Invalid bet')
     }
-    if (bet > req.player.chips){
+    if (bet > chips){
         return res.status(400).send("Not enough chips")
     }
     const isInProgress = await getOpenGame(playerId)
@@ -32,7 +34,7 @@ export async function startRound(req, res){
     const playerCards = [drawCard(), drawCard()]
     const dealerCards = [drawCard(), drawCard()]
     const newRound = await createRound(playerId, bet, playerCards, dealerCards)
-    return res.status(201).send({newRound, playerCards, dealerUpCard: [dealerCards[0]], chips:req.player.chips})
+    return res.status(201).send({newRound, playerCards, dealerUpCard: dealerCards[0], chips})
 }
 
 
@@ -78,7 +80,7 @@ export async function standController(req, res, next){
     await saveRound(round)
     const playerRanks = round.playerCards.map(card => card.rank)
     const playerTotal = calculateHand(playerRanks)
-    res.send({playerCards: round.playerCards, dealerCards: round.dealerCards, playerTotal , dealerTotal: round.dealerTotal, status: round.status, chips: updatedChips})
+    res.send({playerCards: round.playerCards, dealerCards: result.dealerCards, playerTotal , dealerTotal: round.dealerTotal, status: round.status, chips: updatedChips})
     }
     catch (err) {
         console.log(err)
@@ -90,7 +92,8 @@ export async function standController(req, res, next){
 export async function getMyOpenGame(req, res){
     const playerId = req.player.id
     const gameOpen = await getOpenRoundByPlayerId(playerId)
-    if (!gameOpen) return res.send({round: null})
+    const chips = req.player.chips
+    if (!gameOpen) return res.send({round: null, chips})
     const { roundId, playerCards, dealerCards, bet, status } = gameOpen
-    return res.send({ roundId, playerCards, dealerUpCard: dealerCards[0], bet, status })
+    return res.send({ roundId, playerCards, dealerUpCard: dealerCards[0], bet, status, chips})
 }

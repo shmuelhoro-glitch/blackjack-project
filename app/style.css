@@ -1,0 +1,252 @@
+:root {
+    /* צבעי רקע ואווירה */
+    --casino-green: #2E7D32; /* ירוק שולחן לבד קלאסי */
+    --dark-surface: rgba(33, 33, 33, 0.85); /* שקוף חלקית עבור לוחות תצוגה */
+    --background-dark: #121212; /* צללים ורקעים עמוקים */
+
+    /* צבעי טקסט ואלמנטים מודגשים */
+    --gold-accent: #FFD700; /* זהב עשיר לכפתורים, מטבעות או ניצחון */
+    --gold-hover: #FBC02D; /* זהב מעט כהה יותר למצב ריחוף (Hover) */
+    --text-light: #F5F5F5; /* לבן-אפרפר לטקסט קריא ולא מסנוור */
+
+    /* צבעי קלפים */
+    --card-red: #D32F2F; /* אדום חי לקלפי לב ויהלום */
+    --card-black: #1E1E1E; /* שחור עמוק לקלפי עלה ותלתן */
+    --card-bg: #FFFFFF; /* רקע הקלף עצמו */
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+.hidden {
+    display: none;
+}
+
+.btn {
+    width: 160px;
+    height: 40px;
+    background-color: var(--gold-accent) ;
+    font-size: 1rem;
+    font-weight: 700;
+
+}
+
+.btn:hover{
+    background-color: #dd9c11;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    align-items: center;
+    background-color: rgba(18, 18, 18, 0.85);
+    color: var(--text-light);
+    border-bottom: 2px solid var(--gold-accent);
+}
+
+header a {
+    color: var(--gold-accent); 
+    text-decoration: none; 
+}
+
+/* main {
+    background-image: url('blackjack_image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+} */
+
+main {
+    background-color: #2E7D32;
+    min-height: 100vh;
+
+}
+
+
+.sections{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* width: 100%; */
+    padding: 30px;
+    gap: 10px;
+}
+
+
+ul {
+    min-width: 600px;
+    min-height: 100px;
+    background-color: var(--dark-surface);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-style: unset;
+    border-radius: 10px;
+}
+ul > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+    flex: 1;
+    margin: 10px;
+    padding: 6px 5px;
+    background-color: #dd9c11;
+    color: #1E1E1E;
+} 
+
+.visualGame {
+    min-width: 900px;
+    min-height: 75vh;
+    background-color: var(--dark-surface);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.9);
+}
+
+.visualBoard {
+    max-width: 900px;
+    max-height: 75vh;
+    background-color: #D32F2F;
+    flex:8;
+    img {
+        min-height: fit-content;
+    }
+
+}
+
+.mainControl {
+    min-height: 100px;
+    flex: 1;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    /* width: 100%; */
+    
+}
+
+
+
+.modeStartControl > form{
+    display: flex;
+    flex-direction:column ;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-light);
+    
+}
+
+form > input {
+   min-height: 2rem;
+    }
+
+.modeRound{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 5%;
+    gap: 1rem;
+}
+
+#visualDealerCards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6 ,minmax(15px, 1fr)) ;
+    
+
+    > img {
+    width: 20vh;
+    
+    }
+}
+
+
+#visualPlayerCards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6 ,minmax(15px, 1fr)) ;
+    
+
+    > img {
+    width:20vh ;
+    
+    }
+}
+
+
+
+
+
+
+.startDisplay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3rem;
+    gap: 1rem;
+    h1 {
+        flex: 1;
+    }
+}
+
+
+#mainImage {
+    width: 80%; 
+
+}
+
+.viewResults {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 5%;
+    gap: 1rem;
+}
+
+#dealerCards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6 ,minmax(15px, 1fr)) ;
+    
+
+    > img {
+    width:20vh ;
+    
+    }
+}
+
+
+
+
+
+
+#PlayerCards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6 ,minmax(15px, 1fr)) ;
+    
+
+    > img {
+    width:20vh ;
+    
+    }
+}
+
+
+.scoreBoard {
+    flex: 1;
+}

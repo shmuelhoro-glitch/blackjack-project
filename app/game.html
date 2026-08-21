@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>blackjack game</title>
+    <script type="module" src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img
+        src="blackjack_logo.jpg"
+        alt="logo blackjack game"
+        width="100"
+        height="100"
+      />
+      <div class="nav__text">
+        <h2>ברוכים הבאים לשולחן הבלאק ג'ק. נסו להגיע ל-21 בלי להישרף!</h2>
+      </div>
+      <a
+        class="navLink"
+        href="https://github.com/shmuelhoro-glitch/blackjack-project"
+        >מאחורי הקלעים</a
+      >
+    </header>
+    <main>
+      <div class="sections">
+        <section class="hidden statusBlock">
+          <ul>
+            <li id="playerCount">
+              <h3>כמות שחקנים</h3>
+              <h3></h3>
+            </li>
+            <li id="gamesCount">
+              <h3>כמות משחקים</h3>
+              <h3></h3>
+            </li>
+            <li id="testCount">
+              <h3>להוסיף פה עוד נתון</h3>
+              <h3></h3>
+            </li>
+          </ul>
+        </section>
+        <section class="playerData">
+          <ul id="ulPlayData">
+            <li>
+              <h3>מצב המשחק</h3>
+              <h3 id="statusGame"></h3>
+            </li>
+            <li>
+              <h3>יתרה נוכחית</h3>
+              <h3 id="chipsAvailable"></h3>
+            </li>
+            <li>
+              <h3>סכום הימור</h3>
+              <h3 id="currentBet"></h3>
+            </li>
+            <li>
+              <h3>סכום השחקן</h3>
+              <h3 id="playerTotal"></h3>
+            </li>
+          </ul>
+        </section>
+          <div class="visualGame">
+            <section class="visualBoard">
+            <article class="hidden viewRound round">
+              <div class="modeRound" id="visualDealerCards"></div>
+              <div class="modeRound" id="visualPlayerCards"></div>
+            </article>
+            <article class="hidden viewLoading loading">
+              <div class="modeLoadPage">טוען...</div>
+            </article>
+            <article class="hidden viewResults result">
+              <div id="dealerCards"></div>
+              <div id="PlayerCards"></div>
+              <div class="scoreBoard">
+                <div class="dealerScore">
+                  <h4>דילר</h4>
+                  <p id="dealerTotal"></p>
+                </div>
+                <div class="playerScore">
+                  <h4>אתה</h4>
+                  <p id="playerTotal_result"></p>
+                </div>
+              </div>
+              <div class="containerStatus">
+                <h1 id="resultStatus"></h1>
+              </div>
+            </article>
+            <article class="hidden viewEnter start">
+              <div class="startDisplay">
+                <h1>המשחק מתחיל עכשיו!!!</h1>
+                <img id="mainImage" src="blackjack_image.jpg" width="50%">
+              </div>
+            </article>
+            </section>
+            <section class="mainControl">
+              <article class="hidden modeStartControl start">
+                <form id="inputForm">
+                  <label for="inputBet">סכום ההימור</label>
+                  <input
+                  type="number"
+                  id="inputBet"
+                  name="bet"
+                  placeholder="אנא בחר את סכום ההימור"
+                />
+                <span id="messageToUser"></span>
+                <button type="submit" class="btn" id="SudmitStartRound">
+                  התחל סבב
+                </button>
+              </form>
+            </article>
+            <article class="hidden viewRoundControl round">
+              <button class="btn" id="hitBtn">משוך קלף (Hit)</button>
+              <button class="btn" id="standBtn">העבר לדילר (Stand)</button>
+            </article>
+            <article class="hidden viewResultsControl result">
+              <button class="btn" id="reRound">שחק שוב</button>
+            </article>
+          </section>
+        </div>
+        </div>
+      </main>
+      <footer></footer>
+    </body>
+    </html>
